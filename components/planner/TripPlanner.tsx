@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useForm } from 'react-hook-form';
+import { useForm, type Path } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -113,7 +113,8 @@ export function TripPlanner({ defaultInterests = [] }: { defaultInterests?: Inte
   const isLast = step === STEPS.length - 1;
 
   function set<K extends keyof PlannerValues>(key: K, value: PlannerValues[K]) {
-    form.setValue(key, value, { shouldValidate: true });
+    // Cast keeps TypeScript happy with react-hook-form's generic Path types.
+    form.setValue(key as Path<PlannerValues>, value as never, { shouldValidate: true });
   }
 
   function toggleInterest(key: InterestKey) {
