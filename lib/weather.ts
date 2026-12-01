@@ -2,7 +2,7 @@ import type { WeatherData, WeatherDay } from '@/types';
 
 const API = 'https://api.openweathermap.org/data/2.5';
 
-function demoWeather(): WeatherData {
+export function demoWeather(): WeatherData {
   const today = new Date();
   const mains = ['Clouds', 'Clear', 'Rain', 'Clouds', 'Clear'];
   const temps = [29, 30, 27, 28, 30];

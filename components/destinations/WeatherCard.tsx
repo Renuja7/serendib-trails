@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Cloud, CloudFog, CloudLightning, CloudRain, Droplets, Snowflake, Sun, Wind } from 'lucide-react';
 import type { WeatherData } from '@/types';
 import { cn } from '@/lib/utils';
+import { demoWeather } from '@/lib/weather';
 
 export function WeatherIcon({ main, className }: { main: string; className?: string }) {
   const m = main.toLowerCase();
@@ -20,16 +21,9 @@ function useWeather(lat: number, lng: number) {
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    const controller = new AbortController();
-    setData(null);
+    // Static (GitHub Pages) build: there is no server to hide an API key, so show sample weather.
     setError(false);
-    fetch(`/api/weather?lat=${lat}&lon=${lng}`, { signal: controller.signal })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('weather failed'))))
-      .then((json: WeatherData) => setData(json))
-      .catch((e) => {
-        if (e?.name !== 'AbortError') setError(true);
-      });
-    return () => controller.abort();
+    setData(demoWeather());
   }, [lat, lng]);
 
   return { data, error };
@@ -101,7 +95,7 @@ export function WeatherCard({ lat, lng, name, className }: { lat: number; lng: n
 
           {data.source === 'demo' && (
             <p className="mt-4 text-xs text-charcoal/50">
-              Showing sample data. Add an OpenWeather API key to see live conditions.
+              Showing sample weather (demo version).
             </p>
           )}
         </>

@@ -20,10 +20,8 @@ const COLUMNS = [
     ],
   },
   {
-    title: 'Account',
+    title: 'More',
     links: [
-      { href: '/login', label: 'Sign In' },
-      { href: '/register', label: 'Create Account' },
       { href: '/about', label: 'About' },
     ],
   },

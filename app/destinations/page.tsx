@@ -3,8 +3,6 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { DestinationsBrowser } from '@/components/destinations/DestinationsBrowser';
 import { getDestinations } from '@/lib/repositories/destinations';
 
-export const revalidate = 3600;
-
 export const metadata: Metadata = {
   title: 'Destinations',
   description: 'Browse Sri Lanka’s top destinations by category and province, on a grid or an interactive map.',

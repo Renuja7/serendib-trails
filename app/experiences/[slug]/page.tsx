@@ -8,8 +8,6 @@ import { DestinationCard } from '@/components/destinations/DestinationCard';
 import { experiences, getExperience } from '@/lib/data/experiences';
 import { getDestinations } from '@/lib/repositories/destinations';
 
-export const revalidate = 3600;
-
 export function generateStaticParams() {
   return experiences.map((e) => ({ slug: e.slug }));
 }

@@ -14,24 +14,7 @@ export function SaveTripButton({ itinerary, variant = 'gold' }: { itinerary: Iti
 
   async function save() {
     setStatus('saving');
-    try {
-      const res = await fetch('/api/trips', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          days: itinerary.days,
-          budget: itinerary.budget,
-          travellers: itinerary.travellers,
-          interests: itinerary.interests,
-        }),
-      });
-      if (res.ok) {
-        setStatus('saved-account');
-        return;
-      }
-    } catch {
-      /* fall through to device storage */
-    }
+    // Static (GitHub Pages) build: trips are saved in this browser.
     saveLocalTrip(itinerary);
     setStatus('saved-device');
   }
@@ -51,7 +34,7 @@ export function SaveTripButton({ itinerary, variant = 'gold' }: { itinerary: Iti
       )}
       {status === 'saved-device' && (
         <p role="status" className="text-sm text-charcoal/70">
-          Saved on this device. <Link href="/login?next=/dashboard" className="font-semibold underline">Sign in</Link> to keep it in your account.
+          Saved on this device. <Link href="/dashboard" className="font-semibold underline">View saved trips</Link>
         </p>
       )}
     </div>

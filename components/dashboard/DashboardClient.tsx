@@ -127,7 +127,7 @@ export function DashboardClient({ configured, user, accountTrips: initialTrips, 
               <p className="mt-1 text-sm leading-relaxed">
                 {configured
                   ? 'Trips and favourites are saved on this device only. Sign in to keep them in your account.'
-                  : 'Demo mode: trips and favourites are saved on this device only. Add Supabase keys to switch on accounts (see INSTRUCTIONS.txt).'}
+                  : 'This is the demo version of Serendib Trails: your trips and favourites are saved on this device only.'}
               </p>
               {configured && (
                 <Link href="/login?next=/dashboard" className={buttonStyles({ variant: 'primary', size: 'sm', className: 'mt-4' })}>

@@ -6,8 +6,6 @@ import { FeaturedDestinations } from '@/components/home/FeaturedDestinations';
 import { StoriesSection } from '@/components/home/StoriesSection';
 import { getDestinations } from '@/lib/repositories/destinations';
 
-export const revalidate = 3600;
-
 export default async function HomePage() {
   const destinations = await getDestinations();
 

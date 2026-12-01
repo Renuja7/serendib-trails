@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
+import { withBasePath } from '@/lib/base-path';
 
 const DEFAULT_GRADIENT = 'linear-gradient(150deg,#0B241A 0%,#3A5A40 60%,#D4A856 100%)';
 
@@ -37,7 +38,7 @@ export function SmartImage({
     <div className={cn('absolute inset-0 overflow-hidden', className)} style={{ background: gradient }}>
       {src && !failed && (
         <Image
-          src={src}
+          src={withBasePath(src)}
           alt={alt}
           fill
           sizes={sizes}

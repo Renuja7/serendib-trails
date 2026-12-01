@@ -106,8 +106,8 @@ export function Navbar() {
                   </form>
                 </>
               ) : (
-                <Link href="/login" className={linkClass('/login')}>
-                  Sign In
+                <Link href="/dashboard" className={linkClass('/dashboard')}>
+                  My Trips
                 </Link>
               )}
               <Link href="/trip-planner" className={buttonStyles({ variant: 'gold', size: 'sm' })}>
@@ -157,8 +157,8 @@ export function Navbar() {
                       </form>
                     </>
                   ) : (
-                    <Link href="/login" className={buttonStyles({ variant: 'outline', size: 'md' })}>
-                      Sign In
+                    <Link href="/dashboard" className={buttonStyles({ variant: 'outline', size: 'md' })}>
+                      My Trips
                     </Link>
                   )}
                 </li>

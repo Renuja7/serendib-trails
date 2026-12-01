@@ -16,8 +16,6 @@ import { getHotelsFor } from '@/lib/data/hotels';
 import { INTEREST_LABELS } from '@/lib/constants';
 import { formatUSD } from '@/lib/utils';
 
-export const revalidate = 3600;
-
 export async function generateStaticParams() {
   const all = await getDestinations();
   return all.map((d) => ({ slug: d.slug }));

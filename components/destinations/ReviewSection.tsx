@@ -31,17 +31,20 @@ export function ReviewSection({ slug, name }: { slug: string; name: string }) {
   });
   const rating = watch('rating');
 
-  const load = useCallback(async () => {
+  // Static (GitHub Pages) build: reviews are kept in this browser only.
+  const storageKey = `st:reviews:${slug}`;
+  const readLocal = useCallback((): Review[] => {
     try {
-      const res = await fetch(`/api/reviews?slug=${encodeURIComponent(slug)}`);
-      if (res.ok) {
-        const json = (await res.json()) as { reviews: Review[] };
-        setReviews(json.reviews);
-      }
-    } finally {
-      setLoading(false);
+      return JSON.parse(window.localStorage.getItem(storageKey) ?? '[]') as Review[];
+    } catch {
+      return [];
     }
-  }, [slug]);
+  }, [storageKey]);
+
+  const load = useCallback(async () => {
+    setReviews(readLocal());
+    setLoading(false);
+  }, [readLocal]);
 
   useEffect(() => {
     load();
@@ -50,23 +53,20 @@ export function ReviewSection({ slug, name }: { slug: string; name: string }) {
   const onSubmit = handleSubmit(async (values) => {
     setNotice(null);
     setNeedsLogin(false);
-    const res = await fetch('/api/reviews', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ destinationSlug: slug, ...values }),
-    });
-
-    if (res.ok) {
+    const review = {
+      id: `${Date.now()}`,
+      author: 'You',
+      rating: values.rating,
+      comment: values.comment,
+      created_at: new Date().toISOString(),
+    } as Review;
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify([review, ...readLocal()]));
       reset({ rating: 0, comment: '' });
-      setNotice({ tone: 'ok', text: 'Thanks - your review has been posted.' });
+      setNotice({ tone: 'ok', text: 'Thanks - your review is saved on this device (demo version).' });
       load();
-    } else if (res.status === 401) {
-      setNeedsLogin(true);
-    } else if (res.status === 503) {
-      setNotice({ tone: 'info', text: 'Reviews need Supabase to be configured. See the README to switch them on.' });
-    } else {
-      const json = await res.json().catch(() => ({}));
-      setNotice({ tone: 'error', text: json.error ?? 'Could not post your review. Please try again.' });
+    } catch {
+      setNotice({ tone: 'error', text: 'Could not save your review on this device.' });
     }
   });
 
@@ -127,7 +127,7 @@ export function ReviewSection({ slug, name }: { slug: string; name: string }) {
 
           {needsLogin && (
             <p className="text-sm text-charcoal/70">
-              <Link href="/login?next=/destinations" className="font-semibold text-forest underline">
+              <Link href="/dashboard" className="font-semibold text-forest underline">
                 Sign in
               </Link>{' '}
               to post a review.

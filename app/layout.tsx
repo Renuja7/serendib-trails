@@ -15,7 +15,7 @@ const cormorant = Cormorant_Garamond({
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
+  metadataBase: new URL((process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/?$/, '/')),
   title: { default: `${SITE.name} | ${SITE.tagline}`, template: `%s | ${SITE.name}` },
   description: SITE.description,
   openGraph: {
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     description: SITE.description,
     type: 'website',
     siteName: SITE.name,
-    images: [{ url: '/images/og.jpg', width: 1200, height: 630, alt: SITE.name }],
+    images: [{ url: 'images/og.jpg', width: 1200, height: 630, alt: SITE.name }],
   },
 };
 

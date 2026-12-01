@@ -41,6 +41,8 @@ import {
 import { plannerSchema, type PlannerValues } from '@/lib/validations';
 import { cn, itineraryHref } from '@/lib/utils';
 import type { Itinerary } from '@/types';
+import { generateItinerary } from '@/lib/trip-generator';
+import { destinations as staticDestinations } from '@/lib/data/destinations';
 
 const STEPS = [
   { key: 'days', title: 'How long is your trip?', hint: 'Pick the number of days you can spend on the island.' },
@@ -128,14 +130,9 @@ export function TripPlanner({ defaultInterests = [] }: { defaultInterests?: Inte
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('/api/trip/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error ?? 'Could not build your itinerary.');
-      setResult(json.itinerary as Itinerary);
+      const parsed = plannerSchema.safeParse(data);
+      if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? 'Invalid trip details.');
+      setResult(generateItinerary(parsed.data, staticDestinations));
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong. Please try again.');
     } finally {
