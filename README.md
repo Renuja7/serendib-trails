@@ -1,3 +1,8 @@
+
+🌐 **Live demo:** [renuja7.github.io/serendib-trails](https://renuja7.github.io/serendib-trails/)
+
+> The live demo is a static version hosted on GitHub Pages. Favourites, saved trips and reviews are stored in your browser, and weather shows sample data.
+
 # Serendib Trails
 
 A photography-led Sri Lanka tourism web app: destination guides, interactive map, live weather,
